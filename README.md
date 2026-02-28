@@ -4,6 +4,41 @@ A modern, production-ready Task Management Dashboard built with **Angular 21** d
 
 ![Angular](https://img.shields.io/badge/Angular-21.2.0-red) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue) ![Material](https://img.shields.io/badge/Material-21.2.0-purple)
 
+## 🌐 Live Demo
+
+**GitHub Repository**: [https://github.com/MostafaEFG/task-management-dashboard](https://github.com/MostafaEFG/task-management-dashboard)
+
+**Live App**: [https://mostafaefg.github.io/task-management-dashboard/](https://mostafaefg.github.io/task-management-dashboard/)
+
+## 📥 Quick Start
+
+### Clone & Run Locally
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/MostafaEFG/task-management-dashboard.git
+
+# 2. Navigate to project directory
+cd task-management-dashboard
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the API server (in one terminal)
+npm run api
+
+# 5. Start the Angular app (in another terminal)
+npm start
+
+# 6. Open your browser
+# Navigate to http://localhost:4200
+```
+
+**Note for Windows PowerShell Users**: If you get an execution policy error, run this first:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```
+
 ## 🚀 Features
 
 ### Core Functionality
@@ -29,11 +64,13 @@ A modern, production-ready Task Management Dashboard built with **Angular 21** d
 
 ## 🛠️ Setup & Installation
 
-### Prerequisites
-- Node.js 18+ and npm
-- Angular CLI 21+
+### System Requirements
+- **Node.js**: 18.x or higher ([Download here](https://nodejs.org/))
+- **npm**: 9.x or higher (comes with Node.js)
+- **Operating System**: Windows, macOS, or Linux
+- **Browser**: Chrome, Firefox, Safari, or Edge (latest versions)
 
-### Installation Steps
+### Detailed Installation Steps
 
 1. **Navigate to the project directory**
 ```bash
@@ -85,6 +122,37 @@ npm run format        # Format code with Prettier
 
 # Testing
 npm test              # Run unit tests
+```
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+**1. PowerShell Execution Policy Error**
+```powershell
+# Run this command before npm commands:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```
+
+**2. Port 3000 or 4200 Already in Use**
+```bash
+# Windows - Kill process on specific port
+Get-NetTCPConnection -LocalPort 3000 | Select-Object -ExpandProperty OwningProcess | Stop-Process -Force
+
+# Or change the port in package.json or run:
+npm start -- --port 4201
+```
+
+**3. Material Icons Not Showing**
+- Make sure you have internet connection (icons loaded from Google Fonts)
+- Check browser console for any errors
+- Clear browser cache and hard refresh (Ctrl+Shift+R)
+
+**4. Node Modules Issues**
+```bash
+# Delete and reinstall
+rm -rf node_modules package-lock.json
+npm install
 ```
 
 ## 🏗️ Architecture & Design Patterns
