@@ -1,0 +1,51 @@
+<div class="task-card" [class.overdue]="task.isOverdue">
+  <div class="task-header">
+    <span class="priority-badge" [ngClass]="'priority-' + task.priority">
+      {{ task.priority.toUpperCase() }}
+    </span>
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="edit.emit(task)">
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+      <button mat-menu-item (click)="delete.emit(task.id)">
+        <mat-icon>delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <h3 class="task-title">{{ task.title }}</h3>
+  <p class="task-description">{{ task.description }}</p>
+
+  <div class="task-meta">
+    @if (task.isOverdue) {
+      <span class="overdue-badge">
+        <mat-icon>warning</mat-icon>
+        Overdue
+      </span>
+    }
+    <span class="due-date">
+      <mat-icon>calendar_today</mat-icon>
+      {{ formatDate(task.dueDate) }}
+    </span>
+  </div>
+
+  @if (task.tags.length > 0) {
+    <div class="task-tags">
+      @for (tag of task.tags; track tag) {
+        <mat-chip>{{ tag }}</mat-chip>
+      }
+    </div>
+  }
+
+  <div class="task-footer">
+    <div class="assignee">
+      <div class="assignee-avatar">{{ task.assignee.avatar }}</div>
+      <span class="assignee-name">{{ task.assignee.name }}</span>
+    </div>
+  </div>
+</div>

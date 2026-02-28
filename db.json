@@ -1,0 +1,4 @@
+{
+  "tasks": "data-fetching/tasks.json",
+  "statistics": "data-fetching/statistics.json"
+}

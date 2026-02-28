@@ -1,0 +1,79 @@
+<div class="dashboard-container">
+  <app-sidebar />
+  
+  <div class="main-content">
+    <app-header 
+      (searchChange)="onSearch($event)"
+    />
+    
+    <div class="content-wrapper">
+      <!-- Statistics Cards -->
+      <div class="statistics-section">
+        @if (statisticsService.loading()) {
+          <div class="loading-skeleton">
+            @for (item of [1,2,3,4]; track item) {
+              <div class="skeleton-card"></div>
+            }
+          </div>
+        } @else {
+          <div class="statistics-grid">
+            @for (stat of statisticsService.statistics(); track stat.id) {
+              <app-statistic-card [statistic]="stat" />
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Task Board Section -->
+      <div class="task-board-section">
+        <div class="section-header">
+          <div class="filters-tabs">
+            <button 
+              class="filter-tab"
+              [class.active]="!taskService.filters().status"
+              (click)="taskService.clearFilters()">
+              All
+            </button>
+            <button 
+              class="filter-tab"
+              [class.active]="taskService.filters().status === 'todo'"
+              (click)="taskService.updateFilters({ status: 'todo' })">
+              To Do
+            </button>
+            <button 
+              class="filter-tab"
+              [class.active]="taskService.filters().status === 'in_progress'"
+              (click)="taskService.updateFilters({ status: 'in_progress' })">
+              In Progress
+            </button>
+            <button 
+              class="filter-tab"
+              [class.active]="taskService.filters().status === 'done'"
+              (click)="taskService.updateFilters({ status: 'done' })">
+              Done
+            </button>
+          </div>
+          
+          <div class="section-actions">
+            <button 
+              mat-button 
+              class="filter-button">
+              <mat-icon>tune</mat-icon>
+              Priority
+            </button>
+            <button 
+              mat-raised-button 
+              color="primary"
+              class="new-task-button"
+              (click)="openCreateTaskDialog()">
+              <mat-icon>add</mat-icon>
+              New Task
+            </button>
+          </div>
+        </div>
+
+        <app-task-board />
+      </div>
+    </div>
+  </div>
+</div>
